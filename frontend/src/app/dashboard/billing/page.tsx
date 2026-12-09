@@ -34,7 +34,7 @@ export default function BillingPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Assessment 02 & 14 • Usage Limits & Billing Simulation"
+        eyebrow="Quotas & Billing"
         title="Quotas, Usage Metering & Billing"
         description="Monitor monthly token and USD spend ceilings, inspect per-model consumption, and simulate subscription upgrades."
       />

@@ -76,9 +76,9 @@ export default function ToolsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Assessment 02 & 04 • Tool Registry"
+        eyebrow="Integrations & Actions"
         title="Tool Registry & Allowlist Policies"
-        description="Define JSON-Schema-validated tools, SSRF-protected webhooks, and human approval gates."
+        description="Define parameter-validated actions, protected webhooks, and human approval gates."
         actions={
           <Button onClick={() => setShowCreate((v) => !v)}>
             <Plus className="h-4 w-4" /> {showCreate ? 'Close' : 'Register Tool'}

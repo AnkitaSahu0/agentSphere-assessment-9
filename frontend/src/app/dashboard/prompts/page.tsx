@@ -70,7 +70,7 @@ export default function PromptsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Assessment 10 • Prompt Version Governance"
+        eyebrow="Prompt Lifecycle"
         title="Prompt Release Studio"
         description="Version system prompts with semantic numbering, run safety regression evaluations, and enforce peer approval before activation."
         actions={

@@ -34,7 +34,7 @@ export default function ApprovalsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Assessment 07 • Human-in-the-Loop Governance"
+        eyebrow="Human-in-the-Loop"
         title="Human Approval Queue"
         description="Review paused agent tool invocations, verify arguments, and approve or reject execution resumption."
       />

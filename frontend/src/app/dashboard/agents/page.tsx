@@ -96,7 +96,7 @@ export default function AgentsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Assessment 01 & 07 • Agent Builder"
+        eyebrow="Agent Studio"
         title="Agents & Workflow Console"
         description="Configure bounded AI agents, tool allowlists, retrieval depth, and run interactive executions with full step traces."
         actions={

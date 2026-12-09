@@ -38,7 +38,7 @@ export default function ExecutionsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Assessment 07 • Orchestration Telemetry"
+        eyebrow="Runtime Telemetry"
         title="Execution Traces"
         description="Inspect step-by-step agent execution lifecycles, retrieval hits, tool arguments, latency, and token consumption."
         actions={

@@ -81,9 +81,9 @@ export default function KnowledgePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Assessment 05 • Python Document Pipeline"
+        eyebrow="Knowledge Retrieval"
         title="Knowledge Ingestion & Vector Retrieval"
-        description="Upload TXT, Markdown, CSV, JSON, or PDF documents to the FastAPI chunking and embedding pipeline. Every chunk is strictly tenant-isolated."
+        description="Upload TXT, Markdown, CSV, JSON, or PDF documents to extract, chunk, and index tenant-isolated knowledge."
       />
 
       {error && (

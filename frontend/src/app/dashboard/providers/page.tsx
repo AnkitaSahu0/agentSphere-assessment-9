@@ -56,9 +56,9 @@ export default function ProvidersPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Assessment 06 & 08 • Model Provider Gateway"
+        eyebrow="Model Routing"
         title="Model Provider Gateway & Encrypted Vault"
-        description="Configure multi-provider routing with AES-256-GCM encrypted API keys, timeout/retry policies, and live FastAPI gateway health."
+        description="Configure multi-provider routing with encrypted credentials, timeout/retry policies, and live gateway health."
         actions={
           <Button onClick={() => setShowNew((v) => !v)}>
             <Plus className="h-4 w-4" /> {showNew ? 'Close' : 'Add Provider'}
@@ -72,10 +72,10 @@ export default function ProvidersPage() {
         </div>
       )}
 
-      {/* FastAPI Gateway Live Health */}
+      {/* Model Gateway Live Health */}
       <Card className="p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-sm font-bold uppercase tracking-wider">FastAPI Inference Gateway Status</h2>
+          <h2 className="font-display text-sm font-bold uppercase tracking-wider">Model Gateway Status</h2>
           <StatusBadge status={gatewayHealth?.reachable ? 'healthy' : 'standby'} />
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

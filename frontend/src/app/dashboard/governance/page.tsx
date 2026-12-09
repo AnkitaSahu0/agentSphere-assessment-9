@@ -102,7 +102,7 @@ export default function GovernancePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Assessment 04, 12 & 15 • Governance, RBAC & Incident Drills"
+        eyebrow="Security & Compliance"
         title="Tenant Security, RBAC & Audit Trail"
         description="Manage organization members across the 5 platform roles, issue scoped API keys, simulate security incidents, and review immutable audit logs."
       />
@@ -113,7 +113,7 @@ export default function GovernancePage() {
         </div>
       )}
 
-      {/* Incident Simulation Console (Assessment 15) */}
+      {/* Incident Simulation Console */}
       <Card className="p-5">
         <div className="mb-3 flex items-center gap-2">
           <ShieldAlert className="h-4 w-4 text-[var(--accent)]" />

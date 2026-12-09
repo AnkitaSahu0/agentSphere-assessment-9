@@ -12,18 +12,18 @@ export default function DocsPage() {
     { method: 'POST', path: '/api/v1/auth/login', desc: 'Authenticate user and issue JWT access + refresh tokens' },
     { method: 'GET/POST', path: '/api/v1/agents', desc: 'List and create bounded AI agents with workflow steps & allowlists' },
     { method: 'POST', path: '/api/v1/prompts/:id/review', desc: 'Approve/reject and activate versioned system prompts' },
-    { method: 'POST', path: '/api/v1/knowledge/ingest', desc: 'Chunk, embed, and index tenant-isolated knowledge documents via FastAPI' },
-    { method: 'POST', path: '/api/v1/knowledge/search', desc: 'Hybrid vector + lexical search strictly scoped by tenant_id' },
+    { method: 'POST', path: '/api/v1/knowledge/ingest', desc: 'Chunk, embed, and index tenant-isolated knowledge documents' },
+    { method: 'POST', path: '/api/v1/knowledge/search', desc: 'Hybrid vector + lexical search scoped to active organization' },
     { method: 'POST', path: '/api/v1/executions', desc: 'Run idempotent bounded agent execution (supports SSE via /stream)' },
     { method: 'POST', path: '/api/v1/approvals/:id/decide', desc: 'Approve or reject paused tool invocation and resume execution' },
     { method: 'GET/POST', path: '/api/v1/billing/summary', desc: 'Fetch monthly token/spend quotas, model usage, and simulated invoice' },
-    { method: 'POST', path: '/api/v1/audit/simulate-incident', desc: 'Run Assessment 15 incident containment drills' },
+    { method: 'POST', path: '/api/v1/audit/simulate-incident', desc: 'Run live incident containment verification drills' },
   ];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Assessment 13 • OpenAPI & System Architecture"
+        eyebrow="Developer Reference"
         title="API Reference & Service Boundaries"
         description="Interactive Swagger/OpenAPI specification, service ownership boundaries, and verification endpoints."
         actions={

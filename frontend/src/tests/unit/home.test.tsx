@@ -24,8 +24,8 @@ describe('AgentSphere HomePage', () => {
     expect(screen.getByText('Billing Simulation')).toBeInTheDocument();
     expect(screen.getByText('Organization Owner')).toBeInTheDocument();
 
-    // Switch live trace inspector scenario
-    fireEvent.click(screen.getByText('03 / Injection Defense'));
-    expect(screen.getByText(/BLOCKED • 4ms/i)).toBeInTheDocument();
+    // Switch workflow control preview scenario
+    fireEvent.click(screen.getByText('Security Guard'));
+    expect(screen.getByText(/Blocked • 4ms/i)).toBeInTheDocument();
   });
 });

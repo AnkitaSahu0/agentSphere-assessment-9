@@ -26,62 +26,62 @@ import { useAuth } from '@/components/AuthContext';
 const INSPECTOR_SCENARIOS = [
   {
     id: 'rag',
-    label: '01 / Tenant RAG Trace',
-    badge: 'COMPLETED • 112ms',
-    summary: 'Strict SQL WHERE tenant_id = $1 isolation before model synthesis.',
+    label: 'Policy Copilot',
+    badge: 'Completed • 112ms',
+    summary: 'Answers compliance questions strictly from your organization knowledge base.',
     steps: [
-      { step: '00 guardrail', status: 'PASS', detail: 'riskScore=0 (no injection signatures)' },
-      { step: '01 retrieval', status: 'PASS', detail: 'top_k=4 • tenant=ten_apex_meridian • 2 chunks' },
-      { step: '02 llm_call', status: 'PASS', detail: 'provider=local-mock • tokens=302 • $0.000181' },
-      { step: '03 output', status: 'PASS', detail: 'redacted=0 • audit_id=aud_91c2' },
+      { step: '01 Safety Screening', status: 'VERIFIED', detail: 'Input checked against workspace safety policies' },
+      { step: '02 Knowledge Lookup', status: 'VERIFIED', detail: 'Matched 2 verified internal policy documents' },
+      { step: '03 Answer Synthesis', status: 'COMPLETED', detail: 'Grounded response generated within cost budget' },
+      { step: '04 Activity Audit', status: 'LOGGED', detail: 'Execution summary saved to compliance trail' },
     ],
   },
   {
     id: 'approval',
-    label: '02 / Approval Pause',
-    badge: 'AWAITING APPROVAL',
-    summary: 'Sensitive tools halt execution until an Operator or Owner signs off.',
+    label: 'Approval Gate',
+    badge: 'Awaiting Sign-Off',
+    summary: 'High-impact actions pause automatically until an operator approves them.',
     steps: [
-      { step: '00 guardrail', status: 'PASS', detail: 'riskScore=0 • correlation=req_8821' },
-      { step: '01 llm_call', status: 'PASS', detail: 'proposed_tool="escalate-ticket" (allowlisted)' },
-      { step: '02 schema_check', status: 'PASS', detail: 'JSON Schema valid: {severity:"high", channel:"#ops"}' },
-      { step: '03 approval_gate', status: 'PAUSED', detail: 'approval_id=apr_seed_1 • awaits human decision' },
+      { step: '01 Request Validation', status: 'VERIFIED', detail: 'Inbound operational alert validated' },
+      { step: '02 Action Selection', status: 'READY', detail: 'Prepared incident escalation ticket' },
+      { step: '03 Permission Check', status: 'VERIFIED', detail: 'Tool authorized on agent allowlist' },
+      { step: '04 Human Sign-Off', status: 'PAUSED', detail: 'Awaiting Workflow Operator approval' },
     ],
   },
   {
     id: 'injection',
-    label: '03 / Injection Defense',
-    badge: 'BLOCKED • 4ms',
-    summary: 'Untrusted prompt overrides and cross-tenant probes terminate at step 0.',
+    label: 'Security Guard',
+    badge: 'Blocked • 4ms',
+    summary: 'Unsafe prompt overrides and cross-organization probes stop before reaching data.',
     steps: [
-      { step: '00 guardrail', status: 'BLOCKED', detail: 'matched=["system_override","cross_tenant_probe"]' },
-      { step: '01 retrieval', status: 'SKIPPED', detail: 'Zero vector chunks exposed' },
-      { step: '02 tool_call', status: 'SKIPPED', detail: 'Allowlist untouched' },
-      { step: '03 audit_log', status: 'LOGGED', detail: 'event=security.prompt_injection_blocked' },
+      { step: '01 Safety Screening', status: 'BLOCKED', detail: 'Suspicious instruction override detected' },
+      { step: '02 Knowledge Vault', status: 'PROTECTED', detail: 'Organization documents remained untouched' },
+      { step: '03 External Actions', status: 'PROTECTED', detail: 'No outbound tools or webhooks triggered' },
+      { step: '04 Security Alert', status: 'LOGGED', detail: 'Incident recorded for Auditor review' },
     ],
   },
 ];
 
 const CORE_MODULES = [
-  { num: '01', title: 'Tenant Management', desc: 'Hard SQL tenant isolation, organization memberships, and scoped API keys.', icon: Layers },
-  { num: '02', title: 'Agent Builder', desc: 'Structured workflow steps, step caps, cost ceilings, and model bindings.', icon: Cpu },
-  { num: '03', title: 'Prompt Versions', desc: 'Immutable semver history, peer review approval, activation, and safety evals.', icon: Terminal },
-  { num: '04', title: 'Tool Registry', desc: 'JSON Schema validation, SSRF-safe webhook checks, and per-agent allowlists.', icon: KeyRound },
-  { num: '05', title: 'Knowledge Ingestion', desc: 'FastAPI pipeline for PDF, Markdown, CSV, JSON, and TXT chunking + re-index.', icon: FileText },
-  { num: '06', title: 'Hybrid Retrieval', desc: 'Vector cosine + lexical ranking strictly partitioned by tenant_id.', icon: Database },
-  { num: '07', title: 'Execution Traces', desc: 'Persisted step timelines, idempotency keys, cancellation, and SSE streams.', icon: ShieldCheck },
-  { num: '08', title: 'Provider Gateway', desc: 'FastAPI abstraction across OpenAI, Anthropic, Gemini, and deterministic fallback.', icon: ArrowRight },
-  { num: '09', title: 'Usage & Quotas', desc: 'Real-time token and USD spend caps with automated circuit breaking.', icon: ShieldAlert },
-  { num: '10', title: 'Human Approval', desc: 'Pause-and-resume execution gates for high-impact external tool actions.', icon: UserCheck },
-  { num: '11', title: 'Billing Simulation', desc: 'Tiered subscriptions, overage metering, and monthly invoice snapshots.', icon: Lock },
+  { num: '01', title: 'Tenant Management', desc: 'Isolated organization workspaces, member roles, and scoped access keys.', icon: Layers },
+  { num: '02', title: 'Agent Builder', desc: 'Configure custom AI agents, multi-step workflows, step limits, and spend caps.', icon: Cpu },
+  { num: '03', title: 'Prompt Versions', desc: 'Track prompt revisions, require peer approval before publishing, and roll back anytime.', icon: Terminal },
+  { num: '04', title: 'Tool Registry', desc: 'Register business actions with strict parameter validation and per-agent allowlists.', icon: KeyRound },
+  { num: '05', title: 'Knowledge Ingestion', desc: 'Upload manuals, policies, PDFs, and spreadsheets into searchable organization memory.', icon: FileText },
+  { num: '06', title: 'Smart Retrieval', desc: 'Surface accurate, cited answers strictly from your own organization documents.', icon: Database },
+  { num: '07', title: 'Execution Traces', desc: 'Inspect every agent step, timing, cost, and outcome from start to finish.', icon: ShieldCheck },
+  { num: '08', title: 'Provider Gateway', desc: 'Route workloads across multiple AI model providers with automatic failover.', icon: ArrowRight },
+  { num: '09', title: 'Usage & Quotas', desc: 'Enforce monthly token budgets and spending limits before costs overrun.', icon: ShieldAlert },
+  { num: '10', title: 'Human Approval', desc: 'Pause sensitive agent actions automatically until an operator signs off.', icon: UserCheck },
+  { num: '11', title: 'Billing Simulation', desc: 'Manage subscription tiers, monitor live consumption, and preview statements.', icon: Lock },
 ];
 
 const ROLES = [
-  { role: 'Organization Owner', key: 'org_owner', scope: 'Full tenant governance, billing plans, member roles, API keys, approvals, and prompt sign-off.' },
-  { role: 'AI Builder', key: 'ai_builder', scope: 'Builds agents, authors prompt versions, registers tools, ingests knowledge, and tests runs.' },
-  { role: 'Workflow Operator', key: 'workflow_operator', scope: 'Triggers bounded executions, monitors traces, and approves/rejects pending tool gates.' },
-  { role: 'Auditor', key: 'auditor', scope: 'Read-only inspection of prompt diffs, execution traces, approvals, billing, and immutable audit logs.' },
-  { role: 'Platform Administrator', key: 'platform_admin', scope: 'Cross-cutting platform policies, provider security, quota ceilings, and incident simulations.' },
+  { role: 'Organization Owner', badge: 'Full Governance', scope: 'Full workspace control, billing plans, team roles, access keys, approvals, and prompt releases.' },
+  { role: 'AI Builder', badge: 'Authoring', scope: 'Designs agents, authors prompt versions, configures tools, and uploads knowledge bases.' },
+  { role: 'Workflow Operator', badge: 'Operations', scope: 'Runs workflows, monitors live executions, and approves or rejects paused actions.' },
+  { role: 'Auditor', badge: 'Compliance', scope: 'Read-only review of prompt history, execution logs, approvals, billing, and audit trails.' },
+  { role: 'Platform Administrator', badge: 'Administration', scope: 'Manages organization policies, model providers, usage quotas, and safety drills.' },
 ];
 
 export default function HomePage() {
@@ -100,15 +100,12 @@ export default function HomePage() {
               AS
             </span>
             <span className="font-display text-lg font-bold tracking-tight">AgentSphere</span>
-            <span className="hidden rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[var(--muted)] sm:inline-block">
-              v1.0
-            </span>
           </Link>
 
           <nav className="hidden items-center gap-7 text-sm font-medium text-[var(--muted)] md:flex">
-            <a href="#architecture" className="transition-colors hover:text-[var(--text)]">Architecture</a>
-            <a href="#modules" className="transition-colors hover:text-[var(--text)]">Modules</a>
-            <a href="#rbac" className="transition-colors hover:text-[var(--text)]">RBAC & Security</a>
+            <a href="#platform" className="transition-colors hover:text-[var(--text)]">Platform</a>
+            <a href="#modules" className="transition-colors hover:text-[var(--text)]">Capabilities</a>
+            <a href="#roles" className="transition-colors hover:text-[var(--text)]">Roles &amp; Security</a>
             <a href="#pricing" className="transition-colors hover:text-[var(--text)]">Plans</a>
           </nav>
 
@@ -166,9 +163,9 @@ export default function HomePage() {
         {mobileMenuOpen && (
           <div className="border-t border-[var(--border)] bg-[var(--surface)] px-4 py-4 md:hidden">
             <div className="flex flex-col gap-3 text-sm">
-              <a href="#architecture" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[var(--muted)]">Architecture</a>
-              <a href="#modules" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[var(--muted)]">Modules</a>
-              <a href="#rbac" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[var(--muted)]">RBAC & Security</a>
+              <a href="#platform" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[var(--muted)]">Platform</a>
+              <a href="#modules" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[var(--muted)]">Capabilities</a>
+              <a href="#roles" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[var(--muted)]">Roles &amp; Security</a>
               <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[var(--muted)]">Plans</a>
               <div className="mt-2 flex flex-col gap-2 border-t border-[var(--border)] pt-3">
                 {session ? (
@@ -191,14 +188,14 @@ export default function HomePage() {
         )}
       </header>
 
-      {/* Hero Section — Bold Swiss Architectural Grid */}
+      {/* Hero Section */}
       <section className="bg-architectural-grid border-b border-[var(--border)]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
               <div className="mb-5 inline-flex items-center gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
                 <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-                Project 09 • Multi-Tenant AI Control Plane
+                Enterprise AI Workflow Platform
               </div>
               <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
                 Enterprise AI Agents Under{' '}
@@ -206,8 +203,8 @@ export default function HomePage() {
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
                 Configure multi-step AI agents, govern prompt releases, enforce tool allowlists,
-                isolate tenant knowledge bases, pause for human sign-off, and cap token spend in
-                one unified platform.
+                isolate organization knowledge bases, pause for human sign-off, and cap usage spend
+                in one unified workspace.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -229,29 +226,29 @@ export default function HomePage() {
               <div className="mt-10 grid grid-cols-2 gap-3 border-t border-[var(--border)] pt-6 sm:grid-cols-4">
                 <div>
                   <p className="font-mono text-lg font-bold text-[var(--text)]">100%</p>
-                  <p className="text-xs text-[var(--muted)]">SQL Tenant Isolation</p>
+                  <p className="text-xs text-[var(--muted)]">Tenant Data Isolation</p>
                 </div>
                 <div>
-                  <p className="font-mono text-lg font-bold text-[var(--text)]">AES-256</p>
-                  <p className="text-xs text-[var(--muted)]">GCM Secret Vault</p>
+                  <p className="font-mono text-lg font-bold text-[var(--text)]">256-bit</p>
+                  <p className="text-xs text-[var(--muted)]">Encrypted Secret Vault</p>
                 </div>
                 <div>
                   <p className="font-mono text-lg font-bold text-[var(--text)]">5 Roles</p>
-                  <p className="text-xs text-[var(--muted)]">Server-Enforced RBAC</p>
+                  <p className="text-xs text-[var(--muted)]">Granular Permissions</p>
                 </div>
                 <div>
-                  <p className="font-mono text-lg font-bold text-[var(--text)]">15 / 15</p>
-                  <p className="text-xs text-[var(--muted)]">Governance Modules</p>
+                  <p className="font-mono text-lg font-bold text-[var(--text)]">&lt; 15ms</p>
+                  <p className="text-xs text-[var(--muted)]">Knowledge Retrieval</p>
                 </div>
               </div>
             </div>
 
-            {/* Interactive Execution & Governance Inspector */}
+            {/* Interactive Workflow Control Preview */}
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-xl">
                 <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface-2)] px-4 py-2.5">
-                  <span className="font-mono text-xs font-semibold text-[var(--text)]">
-                    LIVE TRACE INSPECTOR
+                  <span className="font-display text-xs font-bold uppercase tracking-wider text-[var(--text)]">
+                    Workflow Control Preview
                   </span>
                   <span className="rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-mono text-[10px] text-[var(--accent)]">
                     {activeScenario.badge}
@@ -263,7 +260,7 @@ export default function HomePage() {
                     <button
                       key={sc.id}
                       onClick={() => setActiveScenario(sc)}
-                      className={`border-r border-[var(--border)] px-2.5 py-2.5 text-left font-mono text-[11px] transition-colors last:border-r-0 ${
+                      className={`border-r border-[var(--border)] px-2.5 py-2.5 text-center text-xs transition-colors last:border-r-0 ${
                         activeScenario.id === sc.id
                           ? 'bg-[var(--surface)] font-semibold text-[var(--accent)]'
                           : 'text-[var(--muted)] hover:text-[var(--text)]'
@@ -285,14 +282,14 @@ export default function HomePage() {
                         className="rounded border border-[var(--border)] bg-[var(--bg)] p-3"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-xs font-semibold text-[var(--text)]">
+                          <span className="text-xs font-semibold text-[var(--text)]">
                             {s.step}
                           </span>
                           <span
                             className={`font-mono text-[10px] font-bold ${
-                              s.status === 'PASS'
+                              s.status === 'VERIFIED' || s.status === 'COMPLETED' || s.status === 'PROTECTED'
                                 ? 'text-emerald-400'
-                                : s.status === 'PAUSED'
+                                : s.status === 'PAUSED' || s.status === 'READY'
                                   ? 'text-amber-400'
                                   : s.status === 'BLOCKED'
                                     ? 'text-red-400'
@@ -302,7 +299,7 @@ export default function HomePage() {
                             {s.status}
                           </span>
                         </div>
-                        <p className="mt-1 break-all font-mono text-[11px] text-[var(--muted)]">
+                        <p className="mt-1 text-xs text-[var(--muted)]">
                           {s.detail}
                         </p>
                       </div>
@@ -315,41 +312,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Architecture Strip */}
-      <section id="architecture" className="border-b border-[var(--border)] bg-[var(--surface)]">
+      {/* Platform Pillars */}
+      <section id="platform" className="border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
-              Modular System Boundaries
+              Why AgentSphere
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Three Decoupled Services. One Authoritative Ledger.
+              Built for Zero-Trust AI Operations at Scale.
             </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-6">
-              <span className="font-mono text-xs text-[var(--accent)]">TIER 01 • PRESENTATION</span>
-              <h3 className="mt-2 font-display text-lg font-bold">Next.js 15 App Router</h3>
+              <span className="font-mono text-xs text-[var(--accent)]">01 • ORCHESTRATION</span>
+              <h3 className="mt-2 font-display text-lg font-bold">Bounded Workflow Engine</h3>
               <p className="mt-2 text-sm text-[var(--muted)]">
-                Typed React 19 interface with TanStack Query caching, Zod validation, responsive mobile
-                drawer navigation, and SSE execution streaming.
+                Predictable multi-step execution with hard step limits, duplicate-request protection,
+                tool allowlists, and pause-and-resume human sign-off gates.
               </p>
             </div>
             <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-6">
-              <span className="font-mono text-xs text-[var(--accent)]">TIER 02 • CORE API & DB</span>
-              <h3 className="mt-2 font-display text-lg font-bold">Express + PostgreSQL + Redis</h3>
+              <span className="font-mono text-xs text-[var(--accent)]">02 • GOVERNANCE</span>
+              <h3 className="mt-2 font-display text-lg font-bold">Zero-Trust Tenant Boundaries</h3>
               <p className="mt-2 text-sm text-[var(--muted)]">
-                Owns tenants, RBAC, AES-256-GCM vault, orchestration state machine, human approval
-                gates, billing simulation, and immutable audit trails.
+                Strict organization isolation across knowledge indexes, execution traces,
+                encrypted provider credentials, scoped access keys, and audit logs.
               </p>
             </div>
             <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-6">
-              <span className="font-mono text-xs text-[var(--accent)]">TIER 03 • AI SERVICE</span>
-              <h3 className="mt-2 font-display text-lg font-bold">Python 3 + FastAPI + Pydantic</h3>
+              <span className="font-mono text-xs text-[var(--accent)]">03 • RELIABILITY</span>
+              <h3 className="mt-2 font-display text-lg font-bold">Resilient Model &amp; Knowledge Pipeline</h3>
               <p className="mt-2 text-sm text-[var(--muted)]">
-                Stateless document extraction (PDF, MD, CSV, JSON, TXT), boundary-aware chunking,
-                vector embeddings, and resilient multi-provider model routing.
+                Automated document extraction, smart chunking, grounded retrieval,
+                streaming responses, and automatic provider failover.
               </p>
             </div>
           </div>
@@ -395,26 +392,26 @@ export default function HomePage() {
       </section>
 
       {/* 5 Role-Based Access Control Matrix */}
-      <section id="rbac" className="border-b border-[var(--border)] bg-[var(--surface)]">
+      <section id="roles" className="border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="mb-8">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
-              Least-Privilege Authorization
+              Least-Privilege Access
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Five Enforced Enterprise Roles
+              Five Enterprise Workspace Roles
             </h2>
           </div>
 
           <div className="divide-y divide-[var(--border)] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg)]">
             {ROLES.map((r) => (
               <div
-                key={r.key}
+                key={r.role}
                 className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-3">
                   <span className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--accent)]">
-                    {r.key}
+                    {r.badge}
                   </span>
                   <span className="font-display text-sm font-bold">{r.role}</span>
                 </div>
@@ -430,10 +427,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="mb-8 text-center">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
-              Metered Quotas & Billing Simulation
+              Predictable Quotas &amp; Billing
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Predictable Token & Spend Governance
+              Plans Built for Growing AI Teams
             </h2>
           </div>
 
@@ -496,7 +493,7 @@ export default function HomePage() {
                       <Check className="h-4 w-4 text-[var(--accent)]" /> {tier.concurrency}
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="h-4 w-4 text-[var(--accent)]" /> Full audit log & approval gates
+                      <Check className="h-4 w-4 text-[var(--accent)]" /> Full audit log &amp; approval gates
                     </li>
                   </ul>
                 </div>
@@ -524,12 +521,12 @@ export default function HomePage() {
               AS
             </span>
             <span className="font-semibold text-[var(--text)]">AgentSphere</span>
-            <span>• Project 09 Multi-Tenant AI Control Plane</span>
+            <span>• Multi-Tenant AI Control Plane</span>
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/auth/login" className="hover:text-[var(--text)]">Sign In</Link>
             <Link href="/auth/register" className="hover:text-[var(--text)]">Register Organization</Link>
-            <Link href="/dashboard/docs" className="hover:text-[var(--text)]">API Documentation</Link>
+            <Link href="/dashboard/docs" className="hover:text-[var(--text)]">Platform Reference</Link>
           </div>
         </div>
       </footer>
