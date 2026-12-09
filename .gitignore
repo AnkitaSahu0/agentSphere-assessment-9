@@ -11,6 +11,7 @@ venv/
 
 # Builds & caches
 .next/
+.vercel/
 out/
 dist/
 build/
