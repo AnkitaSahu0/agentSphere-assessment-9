@@ -1,0 +1,66 @@
+name: AgentSphere CI/CD & AI Evaluations
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-ci:
+    name: Backend Typecheck, Tests & Prompt Evals
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+      - run: cd backend && npm ci
+      - run: cd backend && npm run typecheck
+      - run: cd backend && npm test
+      - run: cd backend && npm run eval:prompts
+      - run: cd backend && npm audit --audit-level=high || true
+
+  ai-service-ci:
+    name: Python FastAPI Tests & Schema Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r ai-service/requirements.txt
+      - run: cd ai-service && pytest -v
+
+  frontend-ci:
+    name: Frontend Unit Tests & Production Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+      - run: cd frontend && npm ci
+      - run: cd frontend && npm test
+      - run: cd frontend && npm run build
+
+  docker-build:
+    name: Container Build Verification
+    needs: [backend-ci, ai-service-ci, frontend-ci]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
+
+  deploy-production:
+    name: Production Release (Requires Reviewer Approval)
+    needs: [docker-build]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Approved production deployment gate passed. Deploy via docker compose -f docker-compose.yml up -d"

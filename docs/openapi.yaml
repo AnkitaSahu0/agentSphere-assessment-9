@@ -1,0 +1,147 @@
+openapi: 3.1.0
+info:
+  title: AgentSphere Core Platform API
+  version: 1.0.0
+  description: Multi-Tenant AI Agent, Knowledge & Workflow Automation Platform REST API (Project 09).
+servers:
+  - url: http://localhost:4000
+    description: Local Core API
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+paths:
+  /health:
+    get:
+      summary: Liveness probe
+      responses:
+        '200': { description: Service is alive }
+  /ready:
+    get:
+      summary: Readiness probe (PostgreSQL, Redis, FastAPI Gateway)
+      responses:
+        '200': { description: All dependencies healthy }
+  /api/v1/auth/register:
+    post:
+      summary: Provision new organization and Organization Owner account
+      responses:
+        '201': { description: Organization created with JWT tokens }
+  /api/v1/auth/login:
+    post:
+      summary: Authenticate user and issue JWT access + refresh tokens
+      responses:
+        '200': { description: Authenticated session }
+  /api/v1/auth/refresh:
+    post:
+      summary: Rotate refresh token and issue new access token
+      responses:
+        '200': { description: Rotated session tokens }
+  /api/v1/agents:
+    get:
+      summary: List tenant agents
+      security: [{ bearerAuth: [] }, { apiKeyAuth: [] }]
+      responses:
+        '200': { description: List of agents }
+    post:
+      summary: Create bounded AI agent with workflow steps and tool allowlist
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201': { description: Agent created }
+  /api/v1/prompts:
+    get:
+      summary: List prompt versions
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Prompt version history }
+    post:
+      summary: Submit new semantic prompt version for peer review
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201': { description: Prompt version created }
+  /api/v1/prompts/{id}/review:
+    post:
+      summary: Approve or reject a prompt version and optionally activate it
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Review decision recorded }
+  /api/v1/tools:
+    get:
+      summary: List tenant tools
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Registered tools }
+    post:
+      summary: Register tool with JSON schema and SSRF validation
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201': { description: Tool registered }
+  /api/v1/knowledge/ingest:
+    post:
+      summary: Ingest text/markdown knowledge document through FastAPI pipeline
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201': { description: Document chunked, embedded, and indexed }
+  /api/v1/knowledge/search:
+    post:
+      summary: Tenant-isolated hybrid vector + lexical search
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Ranked retrieval chunks }
+  /api/v1/executions:
+    get:
+      summary: List agent execution traces
+      security: [{ bearerAuth: [] }, { apiKeyAuth: [] }]
+      responses:
+        '200': { description: Execution list }
+    post:
+      summary: Execute bounded agent workflow (supports Idempotency-Key)
+      security: [{ bearerAuth: [] }, { apiKeyAuth: [] }]
+      responses:
+        '201': { description: Execution started / completed / awaiting approval }
+  /api/v1/executions/stream:
+    post:
+      summary: Execute agent and stream step traces over Server-Sent Events
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: text/event-stream trace stream }
+  /api/v1/approvals/{id}/decide:
+    post:
+      summary: Approve or reject paused tool invocation and resume execution
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Approval decision applied and execution resumed or cancelled }
+  /api/v1/providers:
+    get:
+      summary: List tenant provider configs (keys masked) and FastAPI health
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Provider configs }
+    post:
+      summary: Create provider config with AES-256-GCM encrypted API key
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201': { description: Provider stored }
+  /api/v1/billing/summary:
+    get:
+      summary: Retrieve monthly quota usage, model breakdown, and simulated invoice
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Billing summary }
+  /api/v1/billing/plan:
+    post:
+      summary: Switch tenant subscription tier (starter, growth, enterprise)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Subscription updated }
+  /api/v1/audit/simulate-incident:
+    post:
+      summary: Execute Assessment 15 incident containment drills
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Incident simulation report }
