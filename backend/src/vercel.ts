@@ -1,9 +1,11 @@
+import express from 'express';
 import { createApp } from './app';
 import { getDb } from './db/client';
 import { runMigrations } from './db/migrate';
 import { seedDatabase } from './db/seed';
 
-const app = createApp();
+const coreApp = createApp();
+const app = express();
 let initialized: Promise<void> | null = null;
 
 async function ensureInitialized() {
@@ -20,7 +22,13 @@ async function ensureInitialized() {
   return initialized;
 }
 
-export default async function handler(req: any, res: any) {
-  await ensureInitialized();
-  return app(req, res);
-}
+app.use(async (req, res, next) => {
+  try {
+    await ensureInitialized();
+    return coreApp(req, res, next);
+  } catch (err) {
+    return next(err);
+  }
+});
+
+export default app;
