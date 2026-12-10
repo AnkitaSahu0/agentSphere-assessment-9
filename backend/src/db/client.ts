@@ -88,7 +88,11 @@ export async function getDb(): Promise<DbClient> {
       pg = new PGlite();
     } else {
       const rawPath = dbUrl.replace(/^pglite:\/\//, '') || './data/agentsphere-pg';
-      const resolved = path.isAbsolute(rawPath) ? rawPath : path.resolve(process.cwd(), rawPath);
+      const resolved = process.env.VERCEL
+        ? '/tmp/agentsphere-pg'
+        : path.isAbsolute(rawPath)
+          ? rawPath
+          : path.resolve(process.cwd(), rawPath);
       fs.mkdirSync(path.dirname(resolved), { recursive: true });
       pg = new PGlite(resolved);
     }

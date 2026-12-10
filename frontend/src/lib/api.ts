@@ -1,6 +1,10 @@
 'use client';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (typeof window !== 'undefined' && !['localhost', '127.0.0.1'].includes(window.location.hostname)
+    ? '/api/v1'
+    : 'http://localhost:4000/api/v1');
 
 export interface SessionData {
   accessToken: string;
@@ -37,26 +41,35 @@ export function saveStoredSession(session: SessionData | null) {
   else localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
 }
 
+let activeRefreshPromise: Promise<SessionData | null> | null = null;
+
 async function tryRefreshToken(): Promise<SessionData | null> {
+  if (activeRefreshPromise) return activeRefreshPromise;
   const current = getStoredSession();
   if (!current?.refreshToken) return null;
 
-  try {
-    const resp = await fetch(`${API_BASE}/auth/refresh`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refreshToken: current.refreshToken }),
-    });
-    if (!resp.ok) {
-      saveStoredSession(null);
+  activeRefreshPromise = (async () => {
+    try {
+      const resp = await fetch(`${API_BASE}/auth/refresh`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refreshToken: current.refreshToken }),
+      });
+      if (!resp.ok) {
+        saveStoredSession(null);
+        return null;
+      }
+      const next = (await resp.json()) as SessionData;
+      saveStoredSession(next);
+      return next;
+    } catch {
       return null;
+    } finally {
+      activeRefreshPromise = null;
     }
-    const next = (await resp.json()) as SessionData;
-    saveStoredSession(next);
-    return next;
-  } catch {
-    return null;
-  }
+  })();
+
+  return activeRefreshPromise;
 }
 
 export class ApiError extends Error {
