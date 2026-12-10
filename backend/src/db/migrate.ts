@@ -11,6 +11,7 @@ export async function runMigrations(): Promise<string[]> {
     );
   `);
 
+  const explicitInitSql = path.join(__dirname, 'migrations', '001_init.sql');
   const candidateDirs = [
     path.resolve(__dirname, 'migrations'),
     path.resolve(__dirname, '../../src/db/migrations'),
@@ -18,13 +19,14 @@ export async function runMigrations(): Promise<string[]> {
     path.resolve(process.cwd(), 'backend/src/db/migrations'),
   ];
   const migrationsDir = candidateDirs.find((dir) => fs.existsSync(dir));
-  if (!migrationsDir) {
+  const files = migrationsDir
+    ? fs.readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort()
+    : fs.existsSync(explicitInitSql)
+      ? ['001_init.sql']
+      : [];
+  if (!files.length) {
     throw new Error(`Migrations directory not found in: ${candidateDirs.join(', ')}`);
   }
-  const files = fs
-    .readdirSync(migrationsDir)
-    .filter((f) => f.endsWith('.sql'))
-    .sort();
 
   const applied: string[] = [];
   for (const file of files) {
@@ -34,7 +36,8 @@ export async function runMigrations(): Promise<string[]> {
     );
     if (existing.rows.length > 0) continue;
 
-    const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
+    const sqlPath = migrationsDir ? path.join(migrationsDir, file) : explicitInitSql;
+    const sql = fs.readFileSync(sqlPath, 'utf8');
     await db.exec(sql);
     await db.query('INSERT INTO schema_migrations (version) VALUES ($1) ON CONFLICT DO NOTHING', [file]);
     applied.push(file);
