@@ -3,10 +3,11 @@
   "services": {
     "frontend": {
       "root": "frontend",
-      "buildCommand": "npm run build"
+      "framework": "nextjs"
     },
     "backend": {
       "root": "backend",
+      "framework": "express",
       "entrypoint": "src/vercel.ts",
       "bindings": [
         {
@@ -19,6 +20,7 @@
     },
     "ai-service": {
       "root": "ai-service",
+      "framework": "fastapi",
       "entrypoint": "app.main:app"
     }
   },
