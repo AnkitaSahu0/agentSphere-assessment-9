@@ -13,7 +13,9 @@ export async function runMigrations(): Promise<string[]> {
 
   const candidateDirs = [
     path.resolve(__dirname, 'migrations'),
+    path.resolve(__dirname, '../../src/db/migrations'),
     path.resolve(process.cwd(), 'src/db/migrations'),
+    path.resolve(process.cwd(), 'backend/src/db/migrations'),
   ];
   const migrationsDir = candidateDirs.find((dir) => fs.existsSync(dir));
   if (!migrationsDir) {

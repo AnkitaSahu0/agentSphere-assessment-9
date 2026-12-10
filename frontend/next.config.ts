@@ -3,7 +3,7 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  output: 'standalone',
+  ...(process.env.DOCKER_BUILD === 'true' ? { output: 'standalone' as const } : {}),
 };
 
 export default nextConfig;
